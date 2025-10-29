@@ -1,0 +1,1420 @@
+/* ============================================
+   CSS Variables (Design Tokens)
+   ============================================ */
+:root {
+  /* Colors */
+  --color-primary: #2b63ff;
+  --color-primary-hover: #1e4fd9;
+  --color-text-primary: #1b1d21;
+  --color-text-secondary: #374151;
+  --color-text-muted: #6b7280;
+  --color-bg-primary: #ffffff;
+  --color-bg-secondary: #f6f7f9;
+  --color-bg-tertiary: #f9fafb;
+  --color-border: #d1d5db;
+  --color-border-light: #e9ebef;
+  --color-danger: #dc2626;
+  --color-danger-bg: #fee2e2;
+  --color-danger-light: #fecaca;
+  --color-danger-dark: #b42318;
+  --color-success: #065f46;
+  --color-success-bg: #d1fae5;
+  --color-expired: #c9372c;
+
+  /* Spacing */
+  --spacing-xs: 4px;
+  --spacing-sm: 8px;
+  --spacing-md: 12px;
+  --spacing-lg: 16px;
+  --spacing-xl: 20px;
+  --spacing-2xl: 24px;
+  --spacing-3xl: 32px;
+  --spacing-4xl: 40px;
+
+  /* Border Radius */
+  --radius-sm: 6px;
+  --radius-md: 8px;
+  --radius-lg: 10px;
+  --radius-xl: 16px;
+  --radius-full: 999px;
+
+  /* Shadows */
+  --shadow-sm: 0 1px 0 var(--color-border-light);
+  --shadow-md: 0 4px 12px rgba(0, 0, 0, 0.08);
+  --shadow-lg: 0 4px 20px rgba(0, 0, 0, 0.08);
+
+  /* Typography */
+  --font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter,
+    Helvetica, Arial, sans-serif;
+  --font-size-xs: 12px;
+  --font-size-sm: 13px;
+  --font-size-base: 14px;
+  --font-size-lg: 16px;
+  --font-size-xl: 18px;
+  --font-size-2xl: 20px;
+  --font-size-3xl: 24px;
+  --font-size-4xl: 32px;
+
+  /* Layout */
+  --max-width-screen: 480px;
+  --max-width-card: 480px;
+}
+
+/* ============================================
+   Base Styles & Reset
+   ============================================ */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html,
+body,
+#root {
+  height: 100%;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  margin: 0;
+  background: var(--color-bg-secondary);
+  font-family: var(--font-family);
+  color: var(--color-text-primary);
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* ============================================
+   App Layout
+   ============================================ */
+.app {
+  display: flex;
+  justify-content: center;
+  min-height: 100vh;
+}
+
+.screen {
+  width: 100%;
+  max-width: var(--max-width-screen);
+  min-height: 100vh;
+}
+
+/* ============================================
+   Topbar Component
+   ============================================ */
+.topbar {
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 10px var(--spacing-md);
+  background: var(--color-bg-primary);
+  border-bottom: 1px solid var(--color-border-light);
+}
+
+.topbar-title {
+  font-weight: 600;
+  font-size: var(--font-size-xl);
+}
+
+.icon-btn {
+  border: none;
+  background: transparent;
+  font-size: var(--font-size-2xl);
+  line-height: 1;
+  cursor: pointer;
+  padding: var(--spacing-xs) var(--spacing-sm);
+  border-radius: var(--radius-sm);
+  transition: all 0.2s ease;
+  color: var(--color-text-primary);
+}
+
+.icon-btn:hover {
+  background: #f3f4f6;
+}
+
+.icon-btn:active {
+  transform: scale(0.95);
+}
+
+.status-icons {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-sm);
+  color: var(--color-text-muted);
+  font-size: var(--font-size-xs);
+}
+
+.signal,
+.battery {
+  width: 10px;
+  height: 10px;
+  background: #9ca3af;
+  border-radius: 2px;
+  display: inline-block;
+}
+
+.carrier {
+  font-weight: 600;
+}
+
+/* ============================================
+   Prescription Detail Specific Styles
+   ============================================ */
+.prescription-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: var(--spacing-lg);
+  padding-bottom: var(--spacing-md);
+  border-bottom: 3px solid #2794fa;
+}
+
+.brand-alodokter {
+  color: #2794fa;
+  font-weight: 700;
+  font-size: 28px;
+  letter-spacing: 1px;
+}
+
+.rx-symbol {
+  color: #2794fa;
+  font-weight: 600;
+  font-size: 32px;
+  line-height: 1;
+}
+
+.status-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin: var(--spacing-lg) 0;
+}
+
+.status-label {
+  color: var(--color-text-primary);
+  font-weight: 600;
+  font-size: var(--font-size-base);
+}
+
+.status-badge {
+  padding: 8px 20px;
+  border-radius: var(--radius-full);
+  font-weight: 600;
+  font-size: var(--font-size-sm);
+}
+
+.status-active {
+  background: #d1fae5;
+  color: #065f46;
+}
+
+.status-expired {
+  background: #fecaca;
+  color: #b91c1c;
+}
+
+.doctor-info-section {
+  margin: var(--spacing-lg) 0;
+}
+
+.doctor-info-row {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  margin-bottom: var(--spacing-md);
+  gap: var(--spacing-lg);
+}
+
+.doctor-info-row:last-child {
+  margin-bottom: 0;
+}
+
+.doctor-info-item {
+  flex: 1;
+}
+
+.info-label {
+  color: var(--color-text-primary);
+  font-weight: 400;
+  font-size: var(--font-size-base);
+  margin-bottom: var(--spacing-xs);
+  min-width: 120px;
+  flex-shrink: 0;
+}
+
+.info-value {
+  color: var(--color-text-primary);
+  font-weight: 400;
+  font-size: var(--font-size-base);
+  text-align: right;
+  flex: 1;
+}
+
+.rx-date-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin: var(--spacing-lg) 0;
+}
+
+.rx-symbol-large {
+  font-weight: 800;
+  font-size: 24px;
+  color: var(--color-text-primary);
+}
+
+.prescription-date {
+  color: var(--color-text-primary);
+  font-weight: 400;
+  font-size: var(--font-size-base);
+}
+
+.medication-list {
+  margin: var(--spacing-lg) 0;
+}
+
+.medication-item {
+  padding: var(--spacing-lg) 0;
+  border-bottom: 1px solid #f0f2f5;
+}
+
+.medication-item:last-child {
+  border-bottom: none;
+}
+
+.medication-name {
+  font-weight: 600;
+  font-size: var(--font-size-base);
+  color: var(--color-text-primary);
+  margin-bottom: var(--spacing-xs);
+}
+
+.medication-qty {
+  color: var(--color-text-secondary);
+  font-size: var(--font-size-sm);
+  margin-bottom: 2px;
+}
+
+.medication-dose {
+  color: var(--color-text-secondary);
+  font-size: var(--font-size-sm);
+  margin-bottom: 2px;
+}
+
+.medication-instruction {
+  color: var(--color-text-secondary);
+  font-size: var(--font-size-sm);
+  margin-bottom: var(--spacing-sm);
+}
+
+.medication-expired {
+  color: #c9372c;
+  font-weight: 600;
+  font-size: var(--font-size-sm);
+  margin-top: var(--spacing-xs);
+}
+
+.patient-info-grid {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-md);
+  margin: var(--spacing-lg) 0;
+}
+
+.patient-info-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.patient-label {
+  color: var(--color-text-primary);
+  font-weight: 400;
+  font-size: var(--font-size-base);
+}
+
+.patient-value {
+  color: var(--color-text-primary);
+  font-weight: 400;
+  font-size: var(--font-size-base);
+  text-align: right;
+}
+
+.validity-text {
+  color: var(--color-text-muted);
+  font-size: var(--font-size-sm);
+  text-align: center;
+  margin: var(--spacing-md) 0;
+  line-height: 1.5;
+}
+
+/* ============================================
+   Card Component
+   ============================================ */
+.card {
+  background: var(--color-bg-primary);
+  border-radius: var(--radius-lg);
+  margin: var(--spacing-md);
+  padding: 14px;
+  box-shadow: var(--shadow-sm);
+}
+
+.card-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: var(--spacing-sm);
+}
+
+.brand {
+  color: var(--color-primary);
+  font-weight: 800;
+  letter-spacing: 0.5px;
+}
+
+.brand-large {
+  font-size: var(--font-size-4xl);
+  font-weight: 800;
+  color: var(--color-primary);
+  letter-spacing: 1px;
+  margin-bottom: var(--spacing-sm);
+}
+
+.rx {
+  color: var(--color-primary);
+  font-weight: 700;
+  font-size: var(--font-size-2xl);
+}
+
+/* ============================================
+   Common UI Elements
+   ============================================ */
+.row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin: 6px 0;
+}
+
+.label {
+  color: var(--color-text-secondary);
+  font-weight: 600;
+}
+
+.value {
+  font-weight: 600;
+}
+
+.muted {
+  color: var(--color-text-muted);
+}
+
+.small {
+  font-size: var(--font-size-xs);
+}
+
+.text-center {
+  text-align: center;
+}
+
+.divider {
+  height: 1px;
+  background: var(--color-border-light);
+  margin: var(--spacing-md) 0;
+}
+
+/* Badge Component */
+.badge {
+  font-size: var(--font-size-xs);
+  padding: 6px 10px;
+  border-radius: var(--radius-full);
+  font-weight: 600;
+}
+
+.badge-danger {
+  background: #ffe3e3;
+  color: var(--color-danger-dark);
+}
+
+.badge-success {
+  background: var(--color-success-bg);
+  color: var(--color-success);
+}
+
+/* ============================================
+   Info Grid & Prescription Details
+   ============================================ */
+.info-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 10px;
+}
+
+.info-item .muted {
+  font-size: var(--font-size-xs);
+  color: var(--color-text-muted);
+}
+
+.rx-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-top: var(--spacing-xs);
+}
+
+.rx-mark {
+  font-weight: 800;
+  font-size: var(--font-size-2xl);
+}
+
+.rx-date {
+  color: var(--color-text-muted);
+}
+
+/* ============================================
+   Medication List Component
+   ============================================ */
+.med-list {
+  margin-top: 2px;
+}
+
+.med {
+  padding: var(--spacing-md) 0;
+  border-bottom: 1px solid #f0f2f5;
+}
+
+.med:last-child {
+  border-bottom: none;
+}
+
+.med-title {
+  font-weight: 700;
+  margin-bottom: var(--spacing-xs);
+}
+
+.expired {
+  margin-top: 6px;
+  color: var(--color-expired);
+  font-size: var(--font-size-sm);
+  font-weight: 600;
+}
+
+.med-edit-container {
+  display: flex;
+  gap: var(--spacing-sm);
+  align-items: flex-start;
+}
+
+/* ============================================
+   Layout Utilities
+   ============================================ */
+.two-col {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--spacing-md);
+  margin: 10px 0;
+}
+
+@media (max-width: 380px) {
+  .two-col {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* ============================================
+   Form Components
+   ============================================ */
+.form-group {
+  margin-bottom: var(--spacing-xl);
+}
+
+.form-label {
+  display: block;
+  font-weight: 600;
+  margin-bottom: var(--spacing-sm);
+  color: var(--color-text-secondary);
+}
+
+.form-input {
+  width: 100%;
+  padding: var(--spacing-sm) var(--spacing-md);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-sm);
+  font-size: var(--font-size-base);
+  font-family: var(--font-family);
+  margin-top: var(--spacing-xs);
+  margin-bottom: var(--spacing-sm);
+  transition: all 0.2s ease;
+}
+
+.form-input:focus {
+  outline: none;
+  border-color: var(--color-primary);
+  box-shadow: 0 0 0 3px rgba(43, 99, 255, 0.1);
+}
+
+.form-input.small {
+  font-size: var(--font-size-xs);
+  padding: 6px 10px;
+}
+
+.form-input-large {
+  font-size: var(--font-size-3xl);
+  text-align: center;
+  letter-spacing: 8px;
+  font-weight: 600;
+}
+
+.form-hint {
+  margin-top: var(--spacing-sm);
+  font-size: var(--font-size-xs);
+  color: var(--color-text-muted);
+  text-align: center;
+}
+
+.input-with-button {
+  display: flex;
+  gap: var(--spacing-sm);
+  align-items: center;
+}
+
+.input-with-button .form-input {
+  flex: 1;
+}
+
+/* ============================================
+   Button Components
+   ============================================ */
+.btn {
+  flex: 1;
+  padding: var(--spacing-md) var(--spacing-lg);
+  border: none;
+  border-radius: var(--radius-md);
+  font-size: var(--font-size-base);
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  font-family: var(--font-family);
+}
+
+.btn-primary {
+  background: var(--color-primary);
+  color: white;
+}
+
+.btn-primary:hover {
+  background: var(--color-primary-hover);
+}
+
+.btn-primary:active {
+  transform: scale(0.98);
+}
+
+.btn-primary:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.btn-secondary {
+  background: #f3f4f6;
+  color: var(--color-text-secondary);
+}
+
+.btn-secondary:hover {
+  background: #e5e7eb;
+}
+
+.btn-secondary:active {
+  transform: scale(0.98);
+}
+
+.btn-large {
+  width: 100%;
+  padding: var(--spacing-lg);
+  font-size: var(--font-size-lg);
+}
+
+/* ============================================
+   Prescription List Item Component
+   ============================================ */
+.prescription-card {
+  cursor: pointer;
+  margin-bottom: var(--spacing-md);
+  transition: all 0.2s ease;
+}
+
+.prescription-card:hover {
+  box-shadow: var(--shadow-md);
+  transform: translateY(-2px);
+}
+
+.prescription-card:active {
+  transform: translateY(0);
+}
+
+.prescription-card-content {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.prescription-card-info {
+  flex: 1;
+}
+
+/* ============================================
+   Empty State Component
+   ============================================ */
+.empty-state {
+  text-align: center;
+  padding: 60px var(--spacing-xl);
+}
+
+.empty-icon {
+  font-size: 64px;
+  margin-bottom: var(--spacing-lg);
+  opacity: 0.5;
+}
+
+.empty-title {
+  font-size: var(--font-size-xl);
+  font-weight: 600;
+  color: var(--color-text-primary);
+  margin-bottom: var(--spacing-sm);
+}
+
+.empty-text {
+  font-size: var(--font-size-base);
+  color: var(--color-text-muted);
+}
+
+/* ============================================
+   Medication Action Buttons
+   ============================================ */
+.btn-add-med {
+  width: 100%;
+  padding: var(--spacing-md);
+  margin-top: var(--spacing-md);
+  border: 2px dashed var(--color-border);
+  background: var(--color-bg-tertiary);
+  color: var(--color-primary);
+  border-radius: var(--radius-md);
+  font-size: var(--font-size-base);
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.btn-add-med:hover {
+  border-color: var(--color-primary);
+  background: #eff6ff;
+}
+
+.btn-remove {
+  width: 32px;
+  height: 32px;
+  border: none;
+  background: var(--color-danger-bg);
+  color: var(--color-danger);
+  border-radius: var(--radius-sm);
+  font-size: var(--font-size-lg);
+  cursor: pointer;
+  transition: all 0.2s ease;
+  flex-shrink: 0;
+  margin-left: var(--spacing-sm);
+  align-self: flex-start;
+}
+
+.btn-remove:hover {
+  background: var(--color-danger-light);
+}
+
+.btn-delete-hover {
+  width: 28px;
+  height: 28px;
+  border: none;
+  background: var(--color-danger-bg);
+  color: var(--color-danger);
+  border-radius: 50%;
+  font-size: var(--font-size-base);
+  font-weight: bold;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.btn-delete-hover:hover {
+  background: var(--color-danger-light);
+  transform: scale(1.1);
+}
+
+.btn-generate {
+  width: 40px;
+  height: 40px;
+  border: 1px solid var(--color-border);
+  background: var(--color-bg-tertiary);
+  color: var(--color-primary);
+  border-radius: var(--radius-sm);
+  font-size: var(--font-size-xl);
+  cursor: pointer;
+  transition: all 0.2s ease;
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.btn-generate:hover {
+  background: #eff6ff;
+  border-color: var(--color-primary);
+}
+
+.btn-generate:active {
+  transform: rotate(180deg);
+}
+
+.btn-copy {
+  width: 36px;
+  height: 36px;
+  border: none;
+  background: var(--color-primary);
+  color: white;
+  border-radius: var(--radius-sm);
+  cursor: pointer;
+  font-size: var(--font-size-lg);
+  flex-shrink: 0;
+  transition: all 0.2s ease;
+}
+
+.btn-copy:hover {
+  background: var(--color-primary-hover);
+}
+
+.btn-copy:active {
+  transform: scale(0.95);
+}
+
+/* ============================================
+   Authentication Components (Login & Setup)
+   ============================================ */
+.login-container,
+.setup-container {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  min-height: 100vh;
+  width: 100%;
+  padding: var(--spacing-xl);
+  background: var(--color-bg-secondary);
+}
+
+.login-card,
+.setup-card {
+  background: var(--color-bg-primary);
+  border-radius: var(--radius-xl);
+  padding: var(--spacing-4xl);
+  max-width: var(--max-width-card);
+  width: 100%;
+  box-shadow: var(--shadow-lg);
+  border: 1px solid var(--color-border-light);
+}
+
+.login-header,
+.setup-header {
+  text-align: center;
+  margin-bottom: var(--spacing-3xl);
+}
+
+.login-subtitle,
+.setup-subtitle {
+  color: var(--color-text-muted);
+  font-size: var(--font-size-base);
+}
+
+.error-message {
+  background: var(--color-danger-bg);
+  color: var(--color-danger);
+  padding: var(--spacing-md);
+  border-radius: var(--radius-md);
+  margin-bottom: var(--spacing-lg);
+  font-size: var(--font-size-base);
+  text-align: center;
+}
+
+.login-footer {
+  margin-top: var(--spacing-2xl);
+  padding-top: var(--spacing-2xl);
+  border-top: 1px solid var(--color-border-light);
+}
+
+.login-help {
+  font-size: var(--font-size-xs);
+  color: var(--color-text-muted);
+  text-align: center;
+  line-height: 1.6;
+}
+
+@media (max-width: 480px) {
+  .login-card,
+  .setup-card {
+    padding: var(--spacing-2xl);
+  }
+}
+
+/* ============================================
+   TOTP Setup Component
+   ============================================ */
+.setup-content {
+  margin-top: var(--spacing-2xl);
+}
+
+.setup-step {
+  display: flex;
+  gap: var(--spacing-lg);
+  margin-bottom: var(--spacing-2xl);
+  align-items: flex-start;
+}
+
+.step-number {
+  width: 32px;
+  height: 32px;
+  background: var(--color-primary);
+  color: white;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 700;
+  flex-shrink: 0;
+}
+
+.step-content {
+  flex: 1;
+}
+
+.step-content h3 {
+  margin: 0 0 var(--spacing-sm) 0;
+  font-size: var(--font-size-lg);
+  color: var(--color-text-primary);
+}
+
+.step-content p {
+  margin: var(--spacing-sm) 0;
+  font-size: var(--font-size-base);
+  color: var(--color-text-muted);
+}
+
+.app-list {
+  margin: var(--spacing-sm) 0;
+  padding-left: var(--spacing-xl);
+}
+
+.app-list li {
+  margin: var(--spacing-xs) 0;
+  color: var(--color-text-secondary);
+  font-size: var(--font-size-base);
+}
+
+.qr-container {
+  display: flex;
+  justify-content: center;
+  margin: var(--spacing-lg) 0;
+}
+
+.qr-code {
+  width: 250px;
+  height: 250px;
+  border: 2px solid var(--color-border-light);
+  border-radius: var(--radius-md);
+  padding: var(--spacing-sm);
+  background: var(--color-bg-primary);
+}
+
+.secret-box {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-sm);
+  background: var(--color-bg-tertiary);
+  padding: var(--spacing-md);
+  border-radius: var(--radius-md);
+  border: 1px solid var(--color-border-light);
+  margin: var(--spacing-md) 0;
+}
+
+.secret-code {
+  flex: 1;
+  font-family: "Courier New", monospace;
+  font-size: var(--font-size-base);
+  font-weight: 600;
+  color: var(--color-primary);
+  word-break: break-all;
+}
+
+/* ============================================
+   Connection & Sync Status Components
+   ============================================ */
+.connection-status-indicator {
+  position: fixed;
+  bottom: var(--spacing-lg);
+  left: var(--spacing-lg);
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-sm);
+  background: var(--color-bg-primary);
+  padding: var(--spacing-sm) var(--spacing-md);
+  border-radius: var(--radius-full);
+  box-shadow: var(--shadow-lg);
+  cursor: pointer;
+  transition: all 0.2s ease;
+  z-index: 1000;
+  font-size: var(--font-size-sm);
+}
+
+.connection-status-indicator:hover {
+  transform: scale(1.05);
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.12);
+}
+
+.connection-status-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  animation: pulse 2s infinite;
+}
+
+.connection-online .connection-status-dot {
+  background: #10b981;
+}
+
+.connection-offline .connection-status-dot {
+  background: #ef4444;
+}
+
+.connection-syncing .connection-status-dot {
+  background: #f59e0b;
+}
+
+.connection-sync-info {
+  font-size: var(--font-size-xs);
+  color: var(--color-text-muted);
+  margin-left: var(--spacing-xs);
+}
+
+@keyframes pulse {
+  0%,
+  100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.5;
+  }
+}
+
+.sync-status {
+  background: var(--color-bg-primary);
+  border-radius: var(--radius-md);
+  padding: var(--spacing-md);
+  margin: var(--spacing-md);
+  box-shadow: var(--shadow-sm);
+}
+
+.sync-status-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: var(--spacing-sm);
+}
+
+.connection-indicator {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-sm);
+}
+
+.status-dot {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  animation: pulse 2s infinite;
+}
+
+.status-online {
+  background: #10b981;
+}
+
+.status-offline {
+  background: #ef4444;
+}
+
+.status-offline-only {
+  background: #6b7280;
+}
+
+.status-text {
+  font-size: var(--font-size-sm);
+  font-weight: 600;
+  color: var(--color-text-secondary);
+}
+
+.btn-sync {
+  width: 32px;
+  height: 32px;
+  border: none;
+  background: var(--color-primary);
+  color: white;
+  border-radius: 50%;
+  cursor: pointer;
+  font-size: var(--font-size-lg);
+  transition: all 0.2s ease;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.btn-sync:hover {
+  background: var(--color-primary-hover);
+  transform: scale(1.1);
+}
+
+.btn-sync.syncing {
+  animation: spin 1s linear infinite;
+}
+
+.btn-sync.disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+@keyframes spin {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.sync-stats {
+  display: flex;
+  gap: var(--spacing-lg);
+  margin-top: var(--spacing-sm);
+  padding-top: var(--spacing-sm);
+  border-top: 1px solid var(--color-border-light);
+}
+
+.sync-stat {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-xs);
+}
+
+.sync-stat.warning {
+  color: var(--color-danger);
+}
+
+.stat-label {
+  font-size: var(--font-size-xs);
+  color: var(--color-text-muted);
+}
+
+.stat-value {
+  font-size: var(--font-size-lg);
+  font-weight: 700;
+}
+
+.sync-result {
+  padding: var(--spacing-sm);
+  border-radius: var(--radius-sm);
+  margin-top: var(--spacing-sm);
+  font-size: var(--font-size-xs);
+}
+
+.sync-result.success {
+  background: var(--color-success-bg);
+  color: var(--color-success);
+}
+
+.sync-result.error {
+  background: var(--color-danger-bg);
+  color: var(--color-danger);
+}
+
+.last-sync-time {
+  font-size: var(--font-size-xs);
+  color: var(--color-text-muted);
+  margin-top: var(--spacing-sm);
+  text-align: right;
+}
+
+/* ============================================
+   Home Screen Components
+   ============================================ */
+.home-screen {
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  overflow-y: auto;
+}
+
+.home-header {
+  padding: var(--spacing-3xl) var(--spacing-xl);
+  text-align: center;
+  color: white;
+}
+
+.home-header-content {
+  max-width: 600px;
+  margin: 0 auto;
+}
+
+.logo-3d {
+  perspective: 1000px;
+  margin-bottom: var(--spacing-lg);
+}
+
+.rx-large {
+  font-size: 48px;
+  font-weight: 800;
+  color: white;
+  text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.2);
+}
+
+.home-title {
+  font-size: var(--font-size-3xl);
+  font-weight: 700;
+  margin: var(--spacing-md) 0;
+  text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.1);
+}
+
+.home-subtitle {
+  font-size: var(--font-size-lg);
+  opacity: 0.9;
+}
+
+.quick-stats {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--spacing-md);
+  padding: 0 var(--spacing-xl);
+  margin-bottom: var(--spacing-3xl);
+}
+
+.stat-card {
+  background: rgba(255, 255, 255, 0.95);
+  border-radius: var(--radius-lg);
+  padding: var(--spacing-xl);
+  text-align: center;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+}
+
+.stat-number {
+  font-size: var(--font-size-4xl);
+  font-weight: 800;
+  color: var(--color-primary);
+  margin-bottom: var(--spacing-xs);
+}
+
+.stat-label {
+  font-size: var(--font-size-sm);
+  color: var(--color-text-muted);
+  font-weight: 600;
+}
+
+.menu-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--spacing-lg);
+  padding: 0 var(--spacing-xl) var(--spacing-4xl);
+}
+
+.menu-card {
+  position: relative;
+  background: white;
+  border-radius: var(--radius-xl);
+  padding: var(--spacing-2xl);
+  text-align: center;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+  overflow: hidden;
+}
+
+.menu-card:hover {
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.15);
+}
+
+.menu-card-icon {
+  margin-bottom: var(--spacing-md);
+  transition: transform 0.3s ease;
+}
+
+.menu-card-title {
+  font-size: var(--font-size-lg);
+  font-weight: 700;
+  margin-bottom: var(--spacing-xs);
+}
+
+.menu-card-description {
+  font-size: var(--font-size-sm);
+  color: var(--color-text-muted);
+}
+
+.menu-card-badge {
+  position: absolute;
+  top: var(--spacing-md);
+  right: var(--spacing-md);
+  background: var(--color-primary);
+  color: white;
+  border-radius: var(--radius-full);
+  width: 32px;
+  height: 32px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 700;
+  font-size: var(--font-size-sm);
+}
+
+.fab {
+  position: fixed;
+  bottom: var(--spacing-2xl);
+  right: var(--spacing-2xl);
+  width: 64px;
+  height: 64px;
+  border-radius: 50%;
+  background: var(--color-primary);
+  color: white;
+  border: none;
+  box-shadow: 0 8px 24px rgba(43, 99, 255, 0.4);
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 100;
+  transition: all 0.2s ease;
+}
+
+.fab:hover {
+  transform: scale(1.1);
+  box-shadow: 0 12px 32px rgba(43, 99, 255, 0.5);
+}
+
+.fab:active {
+  transform: scale(0.95);
+}
+
+/* ============================================
+   Loading Spinner
+   ============================================ */
+.spinner-small {
+  display: inline-block;
+  width: 16px;
+  height: 16px;
+  border: 2px solid rgba(255, 255, 255, 0.3);
+  border-radius: 50%;
+  border-top-color: white;
+  animation: spin 0.8s linear infinite;
+}
+
+/* ============================================
+   Error Boundary Styles
+   ============================================ */
+.error-boundary-container {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 100vh;
+  background: var(--color-bg-secondary);
+  padding: var(--spacing-xl);
+}
+
+.error-boundary-card {
+  background: var(--color-bg-primary);
+  border-radius: var(--radius-xl);
+  padding: var(--spacing-4xl);
+  max-width: 600px;
+  width: 100%;
+  box-shadow: var(--shadow-lg);
+  text-align: center;
+}
+
+.error-icon {
+  font-size: 64px;
+  margin-bottom: var(--spacing-lg);
+}
+
+.error-title {
+  font-size: var(--font-size-3xl);
+  font-weight: 700;
+  color: var(--color-text-primary);
+  margin: var(--spacing-md) 0;
+}
+
+.error-message {
+  font-size: var(--font-size-base);
+  color: var(--color-text-muted);
+  margin: var(--spacing-lg) 0;
+  line-height: 1.6;
+}
+
+.error-details {
+  text-align: left;
+  margin: var(--spacing-lg) 0;
+  padding: var(--spacing-md);
+  background: var(--color-bg-tertiary);
+  border-radius: var(--radius-md);
+  border: 1px solid var(--color-border);
+}
+
+.error-details summary {
+  cursor: pointer;
+  font-weight: 600;
+  color: var(--color-text-secondary);
+  margin-bottom: var(--spacing-sm);
+}
+
+.error-stack {
+  font-family: "Courier New", monospace;
+  font-size: var(--font-size-xs);
+  color: var(--color-danger);
+  overflow-x: auto;
+  margin-top: var(--spacing-sm);
+  padding: var(--spacing-sm);
+  background: white;
+  border-radius: var(--radius-sm);
+}
+
+.error-actions {
+  display: flex;
+  gap: var(--spacing-md);
+  justify-content: center;
+  margin: var(--spacing-xl) 0;
+}
+
+.error-hint {
+  font-size: var(--font-size-xs);
+  color: var(--color-text-muted);
+  margin-top: var(--spacing-lg);
+}
+
+@media (max-width: 480px) {
+  .error-boundary-card {
+    padding: var(--spacing-2xl);
+  }
+
+  .error-actions {
+    flex-direction: column;
+  }
+
+  .error-actions .btn {
+    width: 100%;
+  }
+}

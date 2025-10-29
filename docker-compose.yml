@@ -1,0 +1,40 @@
+version: "3.8"
+
+services:
+  # Rx-UI Application
+  rx-ui:
+    build:
+      context: .
+      dockerfile: Dockerfile
+      args:
+        VITE_SUPABASE_URL: ${VITE_SUPABASE_URL}
+        VITE_SUPABASE_ANON_KEY: ${VITE_SUPABASE_ANON_KEY}
+    container_name: rx-ui
+    ports:
+      - "80:80"
+    environment:
+      - NODE_ENV=production
+    restart: unless-stopped
+    healthcheck:
+      test:
+        [
+          "CMD",
+          "wget",
+          "--quiet",
+          "--tries=1",
+          "--spider",
+          "http://localhost:80/health",
+        ]
+      interval: 30s
+      timeout: 3s
+      retries: 3
+      start_period: 10s
+    networks:
+      - rx-ui-network
+    labels:
+      - "com.rx-ui.description=Prescription Management Application"
+      - "com.rx-ui.version=0.0.0"
+
+networks:
+  rx-ui-network:
+    driver: bridge
